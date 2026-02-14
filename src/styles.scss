@@ -1,1 +1,26 @@
-/* You can add global styles to this file, and also import other style files */
+// Custom Theming for Angular Material
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: -2,
+  ));
+}
+
+html, body { height: 100%; margin: 0; }
+body { font-family: Roboto, "Helvetica Neue", sans-serif; font-size: 13px; }
+
+// Compact Material overrides
+.mat-mdc-tab { min-width: 80px !important; }
+.mat-mdc-tab-header { --mdc-secondary-navigation-tab-container-height: 32px; }
+
+// Scrollbar styling
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: #c1c8d1; border-radius: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
